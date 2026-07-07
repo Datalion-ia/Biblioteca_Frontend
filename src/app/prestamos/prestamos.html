@@ -1,0 +1,95 @@
+<h2 class="mb-4">Gestión de Préstamos</h2>
+
+<button
+  class="btn btn-primary mb-3"
+  *ngIf="!mostrarFormulario"
+  (click)="abrirFormularioNuevo()"
+>
+  + Nuevo Préstamo
+</button>
+
+<div class="card mb-4" *ngIf="mostrarFormulario">
+  <div class="card-body">
+    <h5 class="card-title">
+      {{ prestamoEditandoId === null ? 'Nuevo Préstamo' : 'Editar Préstamo' }}
+    </h5>
+
+    <div class="mb-2">
+      <label class="form-label">Nombre del prestatario</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nombre de quien pide el libro"
+        [(ngModel)]="nuevoNombrePrestatario"
+      />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Fecha de préstamo</label>
+      <input type="date" class="form-control" [(ngModel)]="nuevaFechaPrestamo" />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Fecha de devolución (opcional)</label>
+      <input type="date" class="form-control" [(ngModel)]="nuevaFechaDevolucion" />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Libro</label>
+      <select class="form-select" [(ngModel)]="nuevoLibroId">
+        <option [ngValue]="null" disabled>Seleccione un libro</option>
+        <option *ngFor="let libro of libros" [ngValue]="libro.id">
+          {{ libro.titulo }}
+        </option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary me-2 mt-2" (click)="guardarPrestamo()">
+      {{ prestamoEditandoId === null ? 'Agregar' : 'Actualizar' }}
+    </button>
+
+    <button class="btn btn-secondary mt-2" (click)="limpiarFormulario()">
+      Cancelar
+    </button>
+  </div>
+</div>
+
+<div *ngIf="errorMensaje" class="alert alert-danger">
+  {{ errorMensaje }}
+</div>
+
+<table class="table table-bordered table-striped" *ngIf="prestamos.length > 0">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Prestatario</th>
+      <th>Fecha préstamo</th>
+      <th>Fecha devolución</th>
+      <th>Libro</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let prestamo of prestamos">
+      <td>{{ prestamo.id }}</td>
+      <td>{{ prestamo.nombrePrestatario }}</td>
+      <td>{{ prestamo.fechaPrestamo | date: 'dd/MM/yyyy' }}</td>
+      <td>
+        {{ prestamo.fechaDevolucion ? (prestamo.fechaDevolucion | date: 'dd/MM/yyyy') : 'Pendiente' }}
+      </td>
+      <td>{{ prestamo.libroTitulo }}</td>
+      <td>
+        <button class="btn btn-warning btn-sm me-2" (click)="editarPrestamo(prestamo)">
+          Editar
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="eliminarPrestamo(prestamo.id)">
+          Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="prestamos.length === 0 && !errorMensaje" class="alert alert-warning">
+  No hay préstamos para mostrar.
+</div>

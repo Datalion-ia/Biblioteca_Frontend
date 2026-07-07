@@ -1,0 +1,79 @@
+<h2 class="mb-4">Gestión de Categorías</h2>
+
+<button
+  class="btn btn-primary mb-3"
+  *ngIf="!mostrarFormulario"
+  (click)="abrirFormularioNuevo()"
+>
+  + Nueva Categoría
+</button>
+
+<div class="card mb-4" *ngIf="mostrarFormulario">
+  <div class="card-body">
+    <h5 class="card-title">
+      {{ categoriaEditandoId === null ? 'Nueva Categoría' : 'Editar Categoría' }}
+    </h5>
+
+    <div class="mb-2">
+      <label class="form-label">Nombre</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nombre de la categoría"
+        [(ngModel)]="nuevoNombre"
+      />
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Descripción</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Descripción"
+        [(ngModel)]="nuevaDescripcion"
+      />
+    </div>
+
+    <button class="btn btn-primary me-2" (click)="guardarCategoria()">
+      {{ categoriaEditandoId === null ? 'Agregar' : 'Actualizar' }}
+    </button>
+
+    <button class="btn btn-secondary" (click)="limpiarFormulario()">
+      Cancelar
+    </button>
+  </div>
+</div>
+
+<div *ngIf="errorMensaje" class="alert alert-danger">
+  {{ errorMensaje }}
+</div>
+
+<table class="table table-bordered table-striped" *ngIf="categorias.length > 0">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let categoria of categorias">
+      <td>{{ categoria.id }}</td>
+      <td>{{ categoria.nombre }}</td>
+      <td>{{ categoria.descripcion }}</td>
+      <td>
+        <button class="btn btn-warning btn-sm me-2" (click)="editarCategoria(categoria)">
+          Editar
+        </button>
+        <button class="btn btn-danger btn-sm" (click)="eliminarCategoria(categoria.id)">
+          Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="categorias.length === 0 && !errorMensaje" class="alert alert-warning">
+  No hay categorías para mostrar.
+</div>
